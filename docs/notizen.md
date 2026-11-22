@@ -199,3 +199,37 @@ ungenaues Transkript zufällig eine freigegebene Gruppe getroffen.
 EU-AI-Act-Tabelle auf Folie 13 des Infrastructure-Decks (Art. 12, 14, 15
 gegen On-Premises, Cloud, Edge): unklar, ob Abgabe oder nur
 Unterrichtsdiskussion. Bei Mitstudierenden nachfragen.
+
+## 22.11.2026 — Aufgabe 2, Azure ML aufgesetzt
+
+**Datensatz.** Zwei Versionen hochgeladen. v1 enthielt alle drei Spalten
+(text, action, entity), v2 nur noch text und entity. Grund: Azure verlangt
+ausgeschlossene Spalten beim Aufruf des Endpunkts trotzdem als Eingabe.
+Der Endpunkt soll aber nur rohen Transkripttext bekommen — eine action
+mitzuliefern, die erst aus dem Text hervorgehen soll, wäre zirkulär.
+Verallgemeinert: Welche Merkmale ein Modell sehen darf, gehört in die
+Datenaufbereitung, nicht in eine Trainingsoption im Dialog. Sonst hängt
+die Korrektheit an einem Häkchen, das beim nächsten Lauf jemand vergisst.
+Azure verlangt für mltable ausserdem einen Ordner mit Steuerdatei, nicht
+eine einzelne CSV — die MLTable-Datei liegt im Repo und ist damit
+versioniert.
+
+**Rechencluster.** cpu-cluster-aiops, Standard_DS3_v2, 0.30 USD/Std. je
+Knoten. Mindestanzahl Knoten 0 und Leerlauf 120 Sekunden statt der
+vorgeschlagenen 1800. Beide Werte ändern am Modell nichts und entscheiden
+trotzdem über den grössten Teil der Rechnung. Der Cluster existiert
+dauerhaft, kostet aber nur während eines Auftrags.
+
+**AutoML-Konfiguration.** Klassifizierung (klassisch, CPU), nicht
+Textklassifizierung aus dem NLP-Zweig — die verlangt GPU und ist für
+Sätze aus drei bis sechs Wörtern mit festem Vokabular unverhältnismässig.
+Primäre Metrik Accuracy, damit der Vergleich zur Regelversion dieselbe
+Grösse misst. Fünffache Kreuzvalidierung, kein Testsplit aus den
+synthetischen Daten: ein solcher Split würde nur messen, wie gut das
+Modell den eigenen Generator wiedererkennt. Der ehrliche Vergleich läuft
+später über data/labels.csv, also echte Transkripte, mit demselben
+Skript wie die Regelversion. Trainiert auf synthetisch, gemessen auf echt.
+
+**Belege.** Screenshots: Datenobjekt mit Vorschau, Clustereinstellungen
+mit Kostenzeile, AutoML-Auftrag mit Ergebnisliste, registriertes Modell,
+Endpunkt mit Testabfrage, Kostenanalyse.
