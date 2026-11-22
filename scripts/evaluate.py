@@ -15,7 +15,8 @@ from pathlib import Path
 from app.corrector.factory import build_corrector
 
 LABELS = Path("data/labels.csv")
-REPORT = Path("data/baseline_errors.csv")
+# One report per backend, so a model run does not overwrite the rule run.
+REPORT_TEMPLATE = "data/errors_{}.csv"
 SKIP = {"", "unclear"}
 
 
@@ -117,11 +118,12 @@ def main() -> None:
         print(f"  {n:3} / {weighted[bucket]:3}   {bucket}")
 
     if problems:
-        with REPORT.open("w", newline="", encoding="utf-8") as f:
+        report = Path(REPORT_TEMPLATE.format(corrector.name))
+        with report.open("w", newline="", encoding="utf-8") as f:
             writer = csv.DictWriter(f, fieldnames=list(problems[0]))
             writer.writeheader()
             writer.writerows(problems)
-        print(f"\nDetails -> {REPORT}")
+        print(f"\nDetails -> {report}")
 
 
 if __name__ == "__main__":

@@ -94,5 +94,10 @@ class ModelCorrector:
         result.entity = entity
         result.targets = targets
         result.status = "command"
+        # The endpoint returns a label without a probability, so the
+        # confidence of the rule based match no longer applies: it was
+        # computed for a possibly different entity. Reporting it here
+        # would be a number that measures nothing.
+        result.confidence = 0.0
         result.candidates = []
         return result

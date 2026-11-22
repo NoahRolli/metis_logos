@@ -1,0 +1,2 @@
+transcript,count,expected,status,got,candidates,confidence,bucket
+Good night.,1,turn_off light.all,command,none light.all,,0.0,wrong command

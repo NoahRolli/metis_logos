@@ -233,3 +233,48 @@ Skript wie die Regelversion. Trainiert auf synthetisch, gemessen auf echt.
 **Belege.** Screenshots: Datenobjekt mit Vorschau, Clustereinstellungen
 mit Kostenzeile, AutoML-Auftrag mit Ergebnisliste, registriertes Modell,
 Endpunkt mit Testabfrage, Kostenanalyse.
+
+## 22.11.2026 — Modell gegen Regel, gemessen auf echten Transkripten
+
+Bestes AutoML-Modell: MaxAbsScaler + LogisticRegression, Genauigkeit
+0.99917 in der fünffachen Kreuzvalidierung, Trainingszeit 36 Sekunden.
+Bemerkenswert ist die Rangfolge: lineare Verfahren (LogisticRegression,
+SGD) liegen vorn, Gradient Boosting folgt knapp dahinter, Random Forest
+und Extreme Random Trees fallen auf 0.63 ab. Aus kurzen Sätzen entstehen
+tausende dünn besetzte Wortmerkmale; lineare Modelle gewichten alle
+zugleich, Baumverfahren ziehen pro Schnitt nur eine Teilmenge und treffen
+bei 25 Klassen oft daneben. Ein VotingEnsemble erreichte denselben Wert,
+wurde aber verworfen: gleiche Genauigkeit bei mehr Komplexität ist
+Ballast. Das gewählte Modell ist klein genug, um lokal auf Thoth zu
+laufen.
+
+**Messung auf data/labels.csv, 78 Transkripte, 268 Vorkommen.**
+Beide Varianten über dasselbe Skript, nur CORRECTOR_BACKEND getauscht.
+
+| Variante | direkt (unique / gewichtet) | mit Rückfrage |
+|---|---|---|
+| Regel | 93.6 % / 98.1 % | 97.4 % / 99.3 % |
+| Modell | 98.7 % / 99.6 % | entfällt |
+
+Fünf Fehler werden zu einem, ohne jede Rückfrage. Die Erwartung war eine
+andere: Bei 98,1 Prozent gewichteter Trefferquote schien kaum Luft nach
+oben. Der unscharfe Vergleich bewertet jeden Alias für sich und
+entscheidet bei ähnlichen Namen knapp falsch; das Modell hat aus 3625
+Beispielen gelernt, welche Wortfragmente zwischen Geräten tatsächlich
+unterscheiden. Es gewichtet, statt zu vergleichen.
+
+**Der verbleibende Fehler.** "Good night." — erwartet turn_off light.all,
+geliefert wurde die richtige Entität ohne Aktion. Die Aktion stammt im
+Modellpfad weiterhin aus der Regelversion, das Modell hat hier also nichts
+falsch gemacht. "Good night" ist kein Befehl, sondern eine Redewendung,
+die im Haushalt eine Bedeutung hat. Der Fehlerschwerpunkt ist damit von
+der Entitätserkennung in die Aktionserkennung gewandert — genau das soll
+ein kontrollierter Vergleich zeigen.
+
+**Preis der Verbesserung.** Das Modell liefert nur ein Label, keine
+Wahrscheinlichkeit. Damit fällt der Zustand clarify weg und mit ihm die
+Rückfrage bei Unsicherheit. Die Regelversion erreicht mit Rückfrage 99,3
+Prozent, das Modell ohne 99,6 — aber wenn das Modell falsch liegt, merkt
+es das nicht und fragt nicht nach. Die Regel konnte das. Für den Alltag
+ist das keine Nebensache: ein System, das sich irrt und nachfragt, ist
+angenehmer als eines, das sich seltener irrt und dann schweigt.
