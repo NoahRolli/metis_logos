@@ -9,19 +9,11 @@ import logging
 from fastapi import FastAPI
 
 from app.config import settings
-from app.corrector.rules import RuleCorrector
+from app.corrector.factory import build_corrector
 from app.models import CorrectRequest, CorrectResponse
 
 logging.basicConfig(level=settings.log_level)
 logger = logging.getLogger("metis_logos")
-
-
-def build_corrector():
-    if settings.corrector_backend == "rules":
-        return RuleCorrector()
-    raise NotImplementedError(
-        f"Backend '{settings.corrector_backend}' is not implemented yet."
-    )
 
 
 corrector = build_corrector()

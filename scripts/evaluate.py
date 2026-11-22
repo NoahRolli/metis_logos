@@ -12,7 +12,7 @@ import sys
 from collections import Counter
 from pathlib import Path
 
-from app.corrector.rules import RuleCorrector
+from app.corrector.factory import build_corrector
 
 LABELS = Path("data/labels.csv")
 REPORT = Path("data/baseline_errors.csv")
@@ -59,7 +59,7 @@ def main() -> None:
         sys.exit(f"{LABELS} not found. Export the labelled sheet as CSV first.")
 
     rows = read_labels(LABELS)
-    corrector = RuleCorrector()
+    corrector = build_corrector()
 
     buckets: Counter[str] = Counter()
     weighted: Counter[str] = Counter()
