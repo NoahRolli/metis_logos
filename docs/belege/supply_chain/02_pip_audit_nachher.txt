@@ -1,0 +1,10 @@
+Massnahme: opentelemetry-api 1.45.1 -> 1.45.2 in requirements.txt
+(transitive Abhaengigkeit, "Required-by: fastapi", im eigenen Code nicht importiert)
+
+pip-audit -r requirements.txt  (02.12.2026)
+No known vulnerabilities found
+
+Regressionstest: python -m scripts.evaluate (Backend rules)
+Handled directly:     73/78 = 93.6%   |  weighted 263/268 = 98.1%
+Plus after asking:    76/78 = 97.4%   |  weighted 266/268 = 99.3%
+-> identisch mit Stand 15.11., Update ohne Seiteneffekt
