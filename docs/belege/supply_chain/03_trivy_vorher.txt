@@ -1,0 +1,17 @@
+trivy image --severity HIGH,CRITICAL metis-logos:audit  (02.12.2026, Trivy 0.76.2)
+Basis-Image: python:3.13-slim (Debian 13.8)
+
+Betriebssystem (debian): 54 HIGH, 0 CRITICAL
+  - fast alle Status "affected" oder "fix_deferred": Debian hat noch keinen Patch
+    (util-linux, systemd, ncurses, sqlite, openssl QUIC, perl, acl)
+  - einzige behebbare: libzstd1 CVE-2026-124851, fixed in 1.5.7+dfsg-1+deb13u1
+
+Python-Pakete (python-pkg): 5 HIGH, 0 CRITICAL - alle behebbar
+  msgpack     1.1.2   CVE-2026-114613, GHSA-6v7p-g79w-8964  -> 1.2.3
+  setuptools  70.3.0  CVE-2025-47273                        -> 78.1.1
+  urllib3     2.7.0   CVE-2026-97687, CVE-2026-97689        -> 2.8.0
+  -> keines davon steht in requirements.txt; sie stammen aus dem Basis-Image
+     (pip und seine Hilfspakete). pip-audit hat sie deshalb nicht gesehen.
+
+Eigene Abhaengigkeiten aus requirements.txt: alle 0 (Clean)
+Secrets im Image: keine gefunden

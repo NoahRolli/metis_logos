@@ -1,0 +1,12 @@
+Massnahmen im Dockerfile (02.12.2026):
+  1. apt-get update && apt-get upgrade -y   (verfuegbare Debian-Patches einspielen)
+  2. pip uninstall -y pip setuptools wheel  (nach der Installation; zur Laufzeit nicht benoetigt)
+
+trivy image --severity HIGH,CRITICAL metis-logos:audit
+Betriebssystem (debian): 53 HIGH, 0 CRITICAL   (vorher 54; libzstd1 behoben)
+  -> verbleibende 53 ohne verfuegbaren Debian-Patch ("affected"/"fix_deferred")
+Python (python-pkg):     keine Befunde mehr     (vorher 5: msgpack, setuptools, urllib3)
+
+Funktionstest:
+  docker run ... metis-logos:audit ; curl localhost:8000/health
+  {"status":"ok","backend":"rules"}   -> App laeuft ohne pip
