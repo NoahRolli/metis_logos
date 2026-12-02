@@ -1,6 +1,6 @@
 # Gliederung der selbstständigen Arbeit
 
-Stand 19.11.2026. Abgabe 06.12.2026.
+Stand 29.11.2026. Abgabe 06.12.2026.
 Legende: [OK] Material vorhanden · [TEIL] angefangen · [FEHLT] nichts da
 
 ---
@@ -87,26 +87,38 @@ Fehltreffer lassen sich nicht über Schwellen abfangen.
 Generator mit festem Seed, 3625 Zeilen, 25 Klassen. Rauschmuster aus
 den echten Logs. Erste Fassung erzeugte unrealistische Sätze.
 
-**6.2 Wahl des Verfahrens** [TEIL]
-Klassisches AutoML auf CPU statt NLP-Textklassifikation auf GPU, mit
-Begründung. Noch nicht durchgeführt.
+**6.2 Wahl des Verfahrens** [OK]
+Klassisches AutoML auf CPU statt NLP-Textklassifikation auf GPU.
+Datenobjekt v2 ohne Spalte action: Merkmalsauswahl gehört in die
+Datenaufbereitung, nicht in eine Trainingsoption. Fünffache
+Kreuzvalidierung, kein Testsplit aus synthetischen Daten.
 
-**6.3 Training und Ergebnis** [FEHLT]
+**6.3 Training und Ergebnis** [OK]
+Lauf automl-entity-run-01: MaxAbsScaler + LogisticRegression, 0.99917,
+36 Sekunden. Rangfolge linear vor Boosting vor Bäumen, mit Erklärung.
+VotingEnsemble gleich gut, verworfen. Clusterkosten: 0 Knoten, 120 s
+Leerlauf.
 
-**6.4 Deployment als Endpunkt** [FEHLT]
+**6.4 Deployment als Endpunkt** [OK]
+metis-logos-endpoint, DS2_v2, Antwort nur Label. Livedatenverkehr auf
+100 Prozent. Nach der Messung gelöscht, weil Inferenz nicht auf null
+skaliert. Screenshots vorhanden.
 
 **6.5 Verbesserung und erneutes Deployment** [FEHLT]
-Die Aufgabe verlangt zwei Durchläufe.
+Die Aufgabe verlangt zwei Durchläufe. Ansatz: Fehler sitzt jetzt in der
+Aktionserkennung ("Good night.").
 
-**6.6 Vergleich mit der regelbasierten Version** [FEHLT]
-Erwartung: Das Modell übertrifft 98.1 Prozent nicht. Begründung
-vorbereitet.
+**6.6 Vergleich mit der regelbasierten Version** [OK]
+Modell 98.7 / 99.6 Prozent gegen Regel 93.6 / 98.1 (mit Rückfrage
+97.4 / 99.3). Prognose widerlegt: Das Modell gewichtet, statt zu
+vergleichen. Preis: keine Wahrscheinlichkeit, damit keine Rückfrage.
 
-**6.7 Nachweis** [FEHLT] Screenvideo.
+**6.7 Nachweis** [TEIL] Screenshots vorhanden, Screenvideo fehlt.
 
 ## 7. Teilaufgabe 3.1 — Guardrail
 
-[FEHLT] Besprechung am 24.11.
+[FEHLT] Besprechung am 24.11., Inhalt unbekannt. Geplant: LiteLLM-Proxy
+vor Ollama auf Thoth, eigener pre_call-Guardrail.
 Anwendungsfall vorhanden: Diktierte Tagebucheinträge dürfen nicht
 ungefiltert an ein Cloud-Modell gehen.
 
@@ -136,12 +148,14 @@ eigenen Zahlen belegt.
 
 **9.5 Reproduzierbarkeit, Testing, Monitoring, Automation** [TEIL]
 Die Reflexionsfolie als Ausgangspunkt, und was seither geschlossen
-wurde. Tests fehlen noch.
+wurde. Tests fehlen noch, Ordner tests/ ist leer.
 
 ## 10. Kostenmonitoring
 
-[TEIL] Nullpunkt-Screenshot steht aus, da Azure noch nicht genutzt.
+[TEIL] Nullpunkt-Screenshot vom 19.11. vorhanden. Screenshot mit echten
+Zahlen fehlt (am 22.11. noch <CHF 0.01 wegen Verrechnungsverzögerung).
 Vorgehen und Abgrenzung auf die eigene Ressourcengruppe beschreiben.
+Kernsatz: Trainingsrechenleistung skaliert auf null, Inferenz nicht.
 
 ## 11. Reflexion der Gastvorträge
 

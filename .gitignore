@@ -15,3 +15,6 @@ __pycache__/
 # Betriebsdaten (keine echten Transkripte ins Repo)
 data/raw/
 *.log
+
+# Nutzungsprofil (zeigt, wann jemand zu Hause ist)
+data/mltable_timeseries_v1/*.csv
